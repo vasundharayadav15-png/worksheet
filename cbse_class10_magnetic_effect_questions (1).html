@@ -1,0 +1,353 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1a1510;--paper:#fdf8f0;--accent:#b5451b;--gold:#c8923a;--light:#f5ede0;--border:#d4c4a8;--muted:#7a6a55;
+}
+body{background:transparent;}
+.exam-wrap{font-family:'Source Serif 4',serif;color:var(--ink);background:var(--paper);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.exam-header{background:var(--ink);color:var(--paper);padding:20px 24px 16px;text-align:center;position:relative;}
+.exam-header h1{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:0.5px;margin-bottom:4px;}
+.exam-header p{font-size:12px;color:#c8b89a;letter-spacing:1.5px;text-transform:uppercase;}
+.tab-bar{display:flex;overflow-x:auto;background:#f0e8d8;border-bottom:1px solid var(--border);gap:0;scrollbar-width:none;}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab{padding:10px 14px;font-size:12px;font-family:'Source Serif 4',serif;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;cursor:pointer;border:none;background:transparent;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.2s;}
+.tab.active{color:var(--accent);border-bottom:2px solid var(--accent);background:var(--paper);}
+.tab:hover:not(.active){color:var(--ink);background:#e8dcc8;}
+.content{padding:20px 22px;max-height:520px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.section{display:none;}
+.section.active{display:block;}
+.q-block{margin-bottom:18px;padding:14px 16px;background:#fff;border:0.5px solid var(--border);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;}
+.q-block.case{border-left-color:#4a7c59;}
+.q-block.five{border-left-color:var(--accent);}
+.q-num{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.q-text{font-size:14px;line-height:1.75;color:var(--ink);}
+.q-text strong{font-weight:600;color:var(--accent);}
+.options{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;}
+.opt{font-size:13px;line-height:1.6;color:#3a3028;padding:2px 0;}
+.marks-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-bottom:6px;}
+.m-mcq{background:#eef4fb;color:#1a5276;}
+.m-2{background:#eafaf1;color:#1e6b3a;}
+.m-3{background:#fef9e7;color:#7d6608;}
+.m-4{background:#fdf2e9;color:#9c4a00;}
+.m-5{background:#fdf0f0;color:#922b21;}
+.m-case{background:#eaf4f0;color:#1a5c3a;}
+.hint{font-size:11px;color:var(--muted);font-style:italic;margin-top:6px;padding-top:6px;border-top:0.5px solid #e8e0d0;}
+.case-para{background:#f8f4ec;border:0.5px solid #ddd0b8;border-radius:6px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.8;color:#2a2015;}
+.case-para em{color:var(--accent);font-style:normal;font-weight:600;}
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:16px 0;}
+.section-label{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+</style>
+
+<div class="exam-wrap">
+  <div class="exam-header">
+    <h1>Magnetic Effect of Electric Current</h1>
+    <p>CBSE Class X &nbsp;·&nbsp; Board Exam Question Bank</p>
+  </div>
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('mcq')">MCQ</button>
+    <button class="tab" onclick="showTab('two')">2 Marks</button>
+    <button class="tab" onclick="showTab('three')">3 Marks</button>
+    <button class="tab" onclick="showTab('four')">4 Marks</button>
+    <button class="tab" onclick="showTab('case')">Case Based</button>
+    <button class="tab" onclick="showTab('five')">5 Marks</button>
+  </div>
+  <div class="content">
+
+    <!-- MCQ -->
+    <div class="section active" id="tab-mcq">
+      <p class="section-label">Multiple Choice Questions (1 mark each)</p>
+
+      <div class="q-block">
+        <div class="marks-tag m-mcq">MCQ · 1 Mark</div>
+        <div class="q-num">Q1 · Competency Based</div>
+        <div class="q-text">A current-carrying conductor is placed horizontally pointing from South to North. According to Fleming's Left Hand Rule, the force on it in a magnetic field directed vertically downward will be towards the:</div>
+        <div class="options">
+          <div class="opt">(A) East</div><div class="opt">(B) West</div>
+          <div class="opt">(C) North</div><div class="opt">(D) South</div>
+        </div>
+        <div class="hint">✦ Apply F = BIL; use left hand — B downward, I northward → Force?</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-mcq">MCQ · 1 Mark</div>
+        <div class="q-num">Q2 · Application Based</div>
+        <div class="q-text">Which of the following correctly describes the magnetic field lines around a straight current-carrying conductor?</div>
+        <div class="options">
+          <div class="opt">(A) Straight lines parallel to conductor</div>
+          <div class="opt">(B) Concentric circles in a plane perpendicular to conductor</div>
+          <div class="opt">(C) Elliptical loops around conductor</div>
+          <div class="opt">(D) Straight lines perpendicular to conductor</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-mcq">MCQ · 1 Mark</div>
+        <div class="q-num">Q3 · Assertion–Reason Type</div>
+        <div class="q-text"><strong>Assertion (A):</strong> An electric motor converts electrical energy into mechanical energy.<br><strong>Reason (R):</strong> A current-carrying coil in a magnetic field experiences a torque.<br><br>Choose the correct option:</div>
+        <div class="options">
+          <div class="opt">(A) Both A and R true; R explains A</div>
+          <div class="opt">(B) Both A and R true; R does not explain A</div>
+          <div class="opt">(C) A true, R false</div>
+          <div class="opt">(D) A false, R true</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-mcq">MCQ · 1 Mark</div>
+        <div class="q-num">Q4 · Concept Based</div>
+        <div class="q-text">In an AC generator, the component that allows the coil's alternating current to flow in one direction in the external circuit is the:</div>
+        <div class="options">
+          <div class="opt">(A) Slip rings</div><div class="opt">(B) Split ring commutator</div>
+          <div class="opt">(C) Armature coil</div><div class="opt">(D) Field magnet</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-mcq">MCQ · 1 Mark</div>
+        <div class="q-num">Q5 · Competency Based</div>
+        <div class="q-text">A fuse wire is made of an alloy of tin and lead because it has:</div>
+        <div class="options">
+          <div class="opt">(A) High resistivity and high melting point</div>
+          <div class="opt">(B) Low resistivity and low melting point</div>
+          <div class="opt">(C) High resistivity and low melting point</div>
+          <div class="opt">(D) Low resistivity and high melting point</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-mcq">MCQ · 1 Mark</div>
+        <div class="q-num">Q6 · Application</div>
+        <div class="q-text">The phenomenon of electromagnetic induction was discovered by:</div>
+        <div class="options">
+          <div class="opt">(A) Oersted</div><div class="opt">(B) Ampere</div>
+          <div class="opt">(C) Faraday</div><div class="opt">(D) Fleming</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 2 MARKS -->
+    <div class="section" id="tab-two">
+      <p class="section-label">Short Answer Questions (2 marks each)</p>
+
+      <div class="q-block">
+        <div class="marks-tag m-2">2 Marks</div>
+        <div class="q-num">Q1 · Very Frequently Asked</div>
+        <div class="q-text">State <strong>Oersted's observation</strong>. What does this observation establish about the relationship between electricity and magnetism?</div>
+        <div class="hint">✦ Mention compass needle deflection; conclude that moving charges create magnetic field.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-2">2 Marks</div>
+        <div class="q-num">Q2</div>
+        <div class="q-text">State <strong>Fleming's Left Hand Rule</strong>. Name the device that works on this principle.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-2">2 Marks</div>
+        <div class="q-num">Q3 · Diagram Based</div>
+        <div class="q-text">Draw the magnetic field pattern produced by a current-carrying <strong>circular loop</strong>. How does the field at the centre compare to that at a point on the axis far away?</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-2">2 Marks</div>
+        <div class="q-num">Q4 · Competency</div>
+        <div class="q-text">An electrician suggested using a wire of <strong>higher current rating</strong> as a replacement fuse. Do you agree? Justify your answer with reference to the safety function of a fuse.</div>
+        <div class="hint">✦ Evaluate from safety perspective — higher rating defeats the purpose.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-2">2 Marks</div>
+        <div class="q-num">Q5</div>
+        <div class="q-text">Differentiate between a <strong>DC motor</strong> and an <strong>AC generator</strong> on the basis of: (i) energy conversion, (ii) commutator type used.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-2">2 Marks</div>
+        <div class="q-num">Q6 · Competency</div>
+        <div class="q-text">Why are the <strong>field lines</strong> of a magnetic field never allowed to cross each other? Explain with reason.</div>
+      </div>
+
+    </div>
+
+    <!-- 3 MARKS -->
+    <div class="section" id="tab-three">
+      <p class="section-label">Short Answer Questions (3 marks each)</p>
+
+      <div class="q-block">
+        <div class="marks-tag m-3">3 Marks</div>
+        <div class="q-num">Q1 · Diagram + Explanation</div>
+        <div class="q-text">With the help of a neat diagram, describe the <strong>construction and working of an electric motor</strong>. State the rule used to determine the direction of rotation of the coil.</div>
+        <div class="hint">✦ Label: armature, field magnet, split ring commutator, brushes; explain role of each.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-3">3 Marks</div>
+        <div class="q-num">Q2 · Frequently Asked</div>
+        <div class="q-text">State the <strong>right hand thumb rule</strong>. Using this rule, determine the direction of the magnetic field produced by a straight wire carrying current in the upward direction at a point: (i) to the east of the wire, (ii) to the west of the wire.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-3">3 Marks</div>
+        <div class="q-num">Q3 · Competency Based</div>
+        <div class="q-text">Ravi connected a <strong>20 A fuse</strong> in the live wire of a circuit meant for 5 A appliances. He argued it would prevent power cuts. (i) Is Ravi correct? (ii) What danger does this pose? (iii) What is the correct safety measure?</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-3">3 Marks</div>
+        <div class="q-num">Q4</div>
+        <div class="q-text">What is <strong>electromagnetic induction</strong>? State the factors on which the magnitude of induced current in a coil depends. Name the device based on this principle.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-3">3 Marks</div>
+        <div class="q-num">Q5 · Diagram</div>
+        <div class="q-text">Draw the magnetic field lines due to a current-carrying <strong>solenoid</strong>. Mention two ways in which you can increase the strength of the magnetic field inside the solenoid.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-3">3 Marks</div>
+        <div class="q-num">Q6 · Competency</div>
+        <div class="q-text">A compass needle placed near a straight current-carrying wire deflects. (i) What does this indicate? (ii) What happens to the deflection if the current is doubled? (iii) What happens if the direction of current is reversed?</div>
+      </div>
+
+    </div>
+
+    <!-- 4 MARKS -->
+    <div class="section" id="tab-four">
+      <p class="section-label">Long Answer Questions (4 marks each)</p>
+
+      <div class="q-block">
+        <div class="marks-tag m-4">4 Marks</div>
+        <div class="q-num">Q1 · Most Important</div>
+        <div class="q-text">Describe with a labeled diagram the <strong>construction and working of an AC generator</strong>. Explain the role of: (i) slip rings, (ii) armature. How does it differ from a DC motor in terms of energy conversion?</div>
+        <div class="hint">✦ Draw and label all 4 components; explain EMF generation using electromagnetic induction.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-4">4 Marks</div>
+        <div class="q-num">Q2 · Competency Based</div>
+        <div class="q-text">A current of 3 A flows through a straight wire placed in a uniform magnetic field of 0.4 T. The length of the wire inside the field is 2 m. (i) Calculate the force on the wire. (ii) If the wire is tilted so it is <strong>parallel</strong> to the field, what is the force? (iii) What is Fleming's Left Hand Rule? (iv) Name one application.</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-4">4 Marks</div>
+        <div class="q-num">Q3 · Multi-concept</div>
+        <div class="q-text">(a) State two properties of magnetic field lines.<br>(b) Draw the pattern of field lines around a bar magnet.<br>(c) Compare the magnetic field lines of a bar magnet with those of a current-carrying solenoid.<br>(d) What does the spacing between field lines indicate?</div>
+      </div>
+
+      <div class="q-block">
+        <div class="marks-tag m-4">4 Marks</div>
+        <div class="q-num">Q4 · Domestic Safety</div>
+        <div class="q-text">With reference to domestic electric circuits: (i) Why is earthing necessary? (ii) What is the function of a <strong>Miniature Circuit Breaker (MCB)</strong>? (iii) Why should the fuse wire be connected only to the live wire? (iv) A 5-star rated AC of 1.5 kW runs for 8 hours/day. Calculate monthly units consumed. (30 days)</div>
+        <div class="hint">✦ Units = Power (kW) × Time (h); 1 kWh = 1 unit</div>
+      </div>
+
+    </div>
+
+    <!-- CASE BASED -->
+    <div class="section" id="tab-case">
+      <p class="section-label">Case-Based Questions (4 marks each)</p>
+
+      <div class="q-block case">
+        <div class="marks-tag m-case">Case Based · 4 Marks</div>
+        <div class="q-num">Case Study 1 — Electric Motor in Daily Life</div>
+        <div class="case-para">
+          Priya noticed that her <em>electric fan</em> starts rotating the moment she turns it on. Her science teacher explained that the fan uses an <em>electric motor</em> — a device that converts electrical energy into mechanical energy. The motor has a rectangular coil placed between the poles of a permanent magnet. When current passes through the coil, it experiences a force. The direction of rotation is determined by <em>Fleming's Left Hand Rule</em>. To make the rotation continuous, a <em>split ring commutator</em> reverses the current direction every half rotation.
+        </div>
+        <div class="q-text">
+          (i) What energy conversion takes place in an electric motor? <em>(1 mark)</em><br><br>
+          (ii) What is the function of the split ring commutator in a DC motor? <em>(1 mark)</em><br><br>
+          (iii) State Fleming's Left Hand Rule. <em>(1 mark)</em><br><br>
+          (iv) If the current in the motor coil is doubled, how does the force on it change? Justify. <em>(1 mark)</em>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="q-block case">
+        <div class="marks-tag m-case">Case Based · 4 Marks</div>
+        <div class="q-num">Case Study 2 — Household Wiring & Safety</div>
+        <div class="case-para">
+          Mohan's house has a <em>three-wire system</em> — live (red/brown), neutral (black/blue), and earth (green). All high-power appliances like the refrigerator and air conditioner are connected to the <em>earth wire</em> as a safety measure. The circuit has a <em>fuse</em> in the live wire. One day, the fuse blew when Mohan plugged in too many devices simultaneously. His father replaced it with a higher rating fuse, saying it would prevent future trips.
+        </div>
+        <div class="q-text">
+          (i) What is the function of the earth wire in domestic circuits? <em>(1 mark)</em><br><br>
+          (ii) Why is the fuse connected to the live wire and not the neutral wire? <em>(1 mark)</em><br><br>
+          (iii) Is Mohan's father's decision to use a higher-rating fuse correct? Give reason. <em>(1 mark)</em><br><br>
+          (iv) Name two safety devices used in modern homes instead of fuses. <em>(1 mark)</em>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="q-block case">
+        <div class="marks-tag m-case">Case Based · 4 Marks</div>
+        <div class="q-num">Case Study 3 — Electromagnetic Induction</div>
+        <div class="case-para">
+          During a science fair, students demonstrated that moving a <em>bar magnet</em> in and out of a coil connected to a galvanometer caused the needle to deflect. When the magnet was held stationary, the needle showed <em>no deflection</em>. Increasing the speed of the magnet caused a <em>larger deflection</em>. This principle, discovered by <em>Faraday</em>, is the basis of electric generators used in power plants.
+        </div>
+        <div class="q-text">
+          (i) What is the principle demonstrated in the experiment? <em>(1 mark)</em><br><br>
+          (ii) Why did the galvanometer show no deflection when the magnet was stationary? <em>(1 mark)</em><br><br>
+          (iii) List two ways (other than speed) to increase the induced current. <em>(1 mark)</em><br><br>
+          (iv) State one difference between an AC generator and a DC generator. <em>(1 mark)</em>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 5 MARKS -->
+    <div class="section" id="tab-five">
+      <p class="section-label">Long Answer Questions (5 marks each)</p>
+
+      <div class="q-block five">
+        <div class="marks-tag m-5">5 Marks</div>
+        <div class="q-num">Q1 · Most Likely Board Question</div>
+        <div class="q-text">(a) With a neat labeled diagram, explain the <strong>construction and working of an electric motor</strong>. <em>(3 marks)</em><br><br>
+        (b) State Fleming's Left Hand Rule. <em>(1 mark)</em><br><br>
+        (c) Name the energy conversion in a motor and one practical application. <em>(1 mark)</em></div>
+        <div class="hint">✦ Diagram must show: permanent magnet, armature coil, brushes, split ring commutator.</div>
+      </div>
+
+      <div class="q-block five">
+        <div class="marks-tag m-5">5 Marks</div>
+        <div class="q-num">Q2 · Most Likely Board Question</div>
+        <div class="q-text">(a) What is electromagnetic induction? State Faraday's findings about induced current. <em>(2 marks)</em><br><br>
+        (b) With a labeled diagram, explain the working of an <strong>AC generator</strong>. <em>(2 marks)</em><br><br>
+        (c) What change would you make to the AC generator to produce DC? <em>(1 mark)</em></div>
+      </div>
+
+      <div class="q-block five">
+        <div class="marks-tag m-5">5 Marks</div>
+        <div class="q-num">Q3 · Integrated Question</div>
+        <div class="q-text">(a) Draw magnetic field lines for: (i) a straight current-carrying wire, (ii) a solenoid. <em>(2 marks)</em><br><br>
+        (b) How is the magnetic field inside a solenoid similar to that of a bar magnet? <em>(1 mark)</em><br><br>
+        (c) State two factors that affect the strength of the magnetic field at the centre of a circular current-carrying loop. <em>(1 mark)</em><br><br>
+        (d) State Right Hand Thumb Rule. <em>(1 mark)</em></div>
+      </div>
+
+      <div class="q-block five">
+        <div class="marks-tag m-5">5 Marks</div>
+        <div class="q-num">Q4 · Application + Calculation</div>
+        <div class="q-text">(a) A wire of length 0.5 m carrying a current of 4 A is placed at right angles to a magnetic field of 0.6 T. Calculate the force on the wire. <em>(2 marks)</em><br><br>
+        (b) What would be the force if the wire were placed parallel to the field? Give reason. <em>(1 mark)</em><br><br>
+        (c) Explain with a diagram the force between two parallel conductors carrying current: (i) in the same direction, (ii) in opposite directions. <em>(2 marks)</em></div>
+        <div class="hint">✦ F = BIL sinθ; for parallel θ = 0°</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
